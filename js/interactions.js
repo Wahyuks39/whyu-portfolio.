@@ -312,7 +312,7 @@ addEventListener('keydown',e=>{
 
 /* ---- HALAMAN TERPISAH (beranda / tentang / foto / media sosial / kontak) ---- */
 const views=[...document.querySelectorAll('.view')];
-const titles={home:"whyu's corner ☁️",about:'tentang wahyu 🙋',gameDetail:'game corner 🎮',photos:'galeri foto 📸',socials:'media sosial ♡',contact:'kontak 💬'};
+const titles={home:"whyu's corner ☁️",about:'tentang wahyu 🙋',gameDetail:'game corner 🎮',photos:'galeri foto 📸',socials:'media sosial ♡',contact:'kontak 💬',guestbook:'komentar pengunjung ♡'};
 const navLinks=[...document.querySelectorAll('#links a')];
 let current='home';
 function setView(id,animate){
@@ -324,7 +324,8 @@ function setView(id,animate){
   const heads=[...v.querySelectorAll('.split')];
   heads.forEach(h=>h.classList.remove('in'));
   if(animate&&!reduce){
-    v.querySelectorAll('.pill,.lead,.btn,.photo-wrap,.kicker,.sub,.card,.tile').forEach((el,i)=>el.style.setProperty('--k',i));
+    const animatedParts=v.querySelectorAll('.pill,.lead,.btn,.photo-wrap,.kicker,.sub,.card,.tile,.guestbook-heading,.guestbook-kicker,.guestbook-heading h1,.guestbook-card,.guestbook-intro,.guestbook-card-head,.guestbook-card-head > div,.guestbook-form-card label,.guestbook-form-card input,.guestbook-form-card textarea,.guestbook-submit,.guestbook-feedback,.guestbook-list-card .guestbook-comments,.guestbook-footnote');
+    animatedParts.forEach((el,i)=>el.style.setProperty('--k',Math.min(i,12)));
     v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');
     setTimeout(()=>v.classList.remove('enter'),2400);
     setTimeout(()=>heads.forEach(h=>h.classList.add('in')),300);
