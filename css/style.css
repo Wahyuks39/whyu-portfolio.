@@ -1007,3 +1007,12 @@ body:not(.dark) #guestbook #guestMessage{color:var(--text);color-scheme:light}
  animation-delay:calc(.28s + var(--k,0)*70ms);
  transform-origin:50% 100%;
 }
+
+/* ===== daftar komentar ===== */
+#guestbook #guestName,#guestbook #guestMessage{text-align:left}
+#guestbook .guestbook-comments{max-height:420px;overflow-y:auto}
+#guestbook .guestbook-comment-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}
+#guestbook .guestbook-comment-head b{overflow-wrap:anywhere;min-width:0}
+#guestbook .guestbook-comment time{font-size:10px;color:var(--muted)}
+#guestbook .guestbook-submit:disabled{opacity:.6}
+.wrap #guestbook{padding-left:0;padding-right:0}
