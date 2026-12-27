@@ -226,7 +226,7 @@ h1 .word,h1 .word-in{color:inherit}
 .back{margin:0 0 26px;font-size:14px;padding:10px 16px}
 .links a[aria-current="page"]{color:var(--text);background:rgba(255,255,255,.38);box-shadow:inset 0 1px rgba(255,255,255,.65)}
 body.dark .links a[aria-current="page"]{background:rgba(255,255,255,.10)}
-.enter :is(.pill,.lead,.btn,.photo-wrap,.kicker,.sub,.card,.tile){animation:liquidIn 1.05s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(.28s + var(--k,0)*70ms);transform-origin:50% 100%}
+.enter :is(.pill,.lead,.btn,.photo-wrap,.kicker,.sub,.card,.tile,.guestbook-heading,.guestbook-card,.guestbook-intro,.guestbook-card-head,.guestbook-card-head > div,.guestbook-form-card label,.guestbook-form-card input,.guestbook-form-card textarea,.guestbook-submit,.guestbook-feedback,.guestbook-list-card > *){animation:liquidIn 1.05s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(.28s + var(--k,0)*70ms);transform-origin:50% 100%}
 @keyframes liquidIn{
  0%{opacity:0;transform:translateY(60px) scale(.86,1.16);filter:blur(12px)}
  45%{opacity:1;filter:blur(0)}
@@ -736,12 +736,15 @@ div.whyu-about-glass:hover,button.whyu-about-glass:hover{transform:translateY(-5
  .sb.hbx .sb-rail{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;flex:0 0 64px;margin:66px 8px 22px 0;padding:0 0 0 8px;border-left:1px solid rgba(255,255,255,.4)}
  .sb.hbx .sb-rail .sb-rbtn{width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:21px;border:1px solid rgba(255,255,255,.62);
   background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 16px rgba(110,170,240,.35)}
+ .sb.hbx .sb-visitor{flex:none;max-width:220px;margin:8px 12px 0 0;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12)}
+ .sb.hbx .sb-visitor :is(small,b){color:#eef5ff}
+ .sb.hbx .sb-visitor-icon{color:#2b4a66;background:#e8f1fb}
  .hbx-deco{position:absolute;z-index:1;right:6px;bottom:8px;width:132px;height:88px;pointer-events:none;overflow:visible}
  /* FASE 5: isi muncul bertahap */
- .sb.hbx :is(.hbx-prof,.sb-nav .sb-link,.sb-rail .sb-rbtn,.hbx-deco){opacity:0;transform:translateX(-12px) scale(.96);transition:opacity .2s ease calc((9 - var(--i,0))*22ms),transform .2s ease calc((9 - var(--i,0))*22ms),background .25s}
- .sb.hbx.p4 :is(.hbx-prof,.sb-nav .sb-link,.sb-rail .sb-rbtn,.hbx-deco){opacity:1;transform:none;transition:opacity .5s ease calc(var(--i,0)*80ms),transform .65s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*80ms),background .25s}
- .hbx-prof{--i:0}.sb-nav .sb-link:nth-child(1){--i:1}.sb-nav .sb-link:nth-child(2){--i:2}.sb-nav .sb-link:nth-child(3){--i:3}.sb-nav .sb-link:nth-child(4){--i:4}.sb-nav .sb-link:nth-child(5){--i:5}.sb-nav .sb-link:nth-child(6){--i:6}
- .sb-rail .sb-rbtn:nth-child(1){--i:7}.sb-rail .sb-rbtn:nth-child(2){--i:8}.hbx-deco{--i:9}
+ .sb.hbx :is(.hbx-prof,.sb-nav .sb-link,.sb-visitor,.sb-rail .sb-rbtn,.hbx-deco){opacity:0;transform:translateX(-12px) scale(.96);transition:opacity .2s ease calc((11 - var(--i,0))*16ms),transform .2s ease calc((11 - var(--i,0))*16ms),background .25s}
+ .sb.hbx.p4 :is(.hbx-prof,.sb-nav .sb-link,.sb-visitor,.sb-rail .sb-rbtn,.hbx-deco){opacity:1;transform:none;transition:opacity .5s ease calc(var(--i,0)*80ms),transform .65s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*80ms),background .25s}
+ .hbx-prof{--i:0}.sb-nav .sb-link:nth-child(1){--i:1}.sb-nav .sb-link:nth-child(2){--i:2}.sb-nav .sb-link:nth-child(3){--i:3}.sb-nav .sb-link:nth-child(4){--i:4}.sb-nav .sb-link:nth-child(5){--i:5}.sb-nav .sb-link:nth-child(6){--i:6}.sb-nav .sb-link:nth-child(7){--i:7}.sb.hbx .sb-visitor{--i:8}
+ .sb-rail .sb-rbtn:nth-child(1){--i:9}.sb-rail .sb-rbtn:nth-child(2){--i:10}.hbx-deco{--i:11}
  .sb.hbx.p4 .hbx-spk{animation:hbx-tw 3.2s ease-in-out infinite}@keyframes hbx-tw{50%{opacity:.45;transform:scale(.8) rotate(20deg)}}
  /* scrim */
  .sb.hbx + .sb-scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(25,55,100,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
@@ -903,3 +906,104 @@ body.dark .wc-bubble.blue{background:linear-gradient(135deg,rgba(78,124,206,.92)
 @keyframes wcSp{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--sx,0px)),calc(-50% + var(--sy,0px))) scale(1)}}
 @media(prefers-reduced-motion:reduce){.wc-sp{display:none}}
 @media(prefers-reduced-motion:reduce){.wc-stage,#wcRoot.wc-in .wc-stage,#wcShow{animation:none!important}.wc-char.poke{animation:none}.wc-bubble,.wc-char img,#wcRoot{transition:none!important}}
+
+
+/* ===== tambahan: penghitung pengunjung + ruang komentar ===== */
+.sb-visitor{
+ margin:10px 14px 2px 0;padding:9px 11px;display:flex;align-items:center;gap:9px;
+ border:1px solid var(--it-bd);border-radius:15px;background:var(--it-bg);
+ box-shadow:var(--lg-in),var(--it-sh);min-width:0
+}
+.sb-visitor-icon{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:9px;
+ color:var(--rail-ink);background:var(--rail);font-size:13px}
+.sb-visitor-copy{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.2}
+.sb-visitor-copy small{font-size:10px;color:var(--dim);white-space:nowrap}
+.sb-visitor-copy b{font-size:14px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+body.sb-collapsed .sb-visitor{justify-content:center;padding:8px 0;margin-right:14px}
+body.sb-collapsed .sb-visitor-copy{display:none}
+.guestbook-view{padding:clamp(22px,4vw,48px);min-height:100%;overflow-y:auto}
+.guestbook-wrap{width:min(100%,900px);margin:0 auto}
+.guestbook-heading{margin:8px 0 25px}
+.guestbook-kicker{display:inline-block;color:var(--accent,var(--muted));font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.guestbook-heading h1{margin:8px 0 9px;font-size:clamp(28px,5vw,43px)}
+.guestbook-intro{max-width:620px;color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+.guestbook-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.guestbook-card{padding:clamp(17px,2.5vw,25px);border-radius:25px;
+ background:var(--card,rgba(255,255,255,.42));border:1px solid var(--glass-border,rgba(255,255,255,.55));
+ box-shadow:var(--shadow,0 12px 35px rgba(35,65,95,.10));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.guestbook-card-head{display:flex;align-items:center;gap:12px;margin-bottom:19px}
+.guestbook-symbol{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:15px;
+ color:var(--text);background:var(--it-bg);border:1px solid var(--it-bd);font-size:19px}
+.guestbook-card-head h2{font-size:17px;margin:0;color:var(--text)}
+.guestbook-card-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+#guestbookForm{display:grid;gap:8px}
+#guestbookForm label{font-size:12px;font-weight:800;color:var(--text);margin-top:5px}
+#guestbookForm input,#guestbookForm textarea{width:100%;border:1px solid var(--it-bd);border-radius:14px;padding:12px 13px;
+ background:var(--it-bg);color:var(--text);font:inherit;font-size:13px;outline:none;box-shadow:var(--lg-in)}
+#guestbookForm input:focus,#guestbookForm textarea:focus{border-color:var(--accent,var(--muted));box-shadow:0 0 0 3px rgba(120,170,215,.13)}
+#guestbookForm textarea{resize:vertical;min-height:112px}
+#guestbookForm input::placeholder,#guestbookForm textarea::placeholder{color:var(--muted);opacity:.8}
+.guestbook-submit{justify-self:start;margin-top:8px}
+.guestbook-feedback{font-size:11px;line-height:1.5;color:var(--muted);margin:3px 0 0}
+.guestbook-comments{min-height:190px}
+.guestbook-empty{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted)}
+.guestbook-empty>span{font-size:32px;opacity:.75}
+.guestbook-empty p{font-size:13px;margin:8px 0 3px;color:var(--text)}
+.guestbook-empty small{font-size:11px}
+.guestbook-comment{padding:13px 0;border-top:1px solid var(--it-bd)}
+.guestbook-comment:first-child{border-top:0}
+.guestbook-comment b{font-size:13px;color:var(--text)}
+.guestbook-comment p{font-size:13px;line-height:1.65;color:var(--muted);margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.guestbook-footnote{font-size:11px;line-height:1.6;color:var(--muted);text-align:center;margin:18px auto 0}
+@media(max-width:760px){.guestbook-grid{grid-template-columns:1fr}.guestbook-view{padding:22px 16px 35px}.guestbook-card{border-radius:21px}}
+@media(max-height:600px){.sb-visitor{display:none}}
+
+
+/* ===== perbaikan khusus: tema dan animasi halaman komentar ===== */
+#guestbook{
+ color:var(--text);
+}
+#guestbook .guestbook-kicker{color:var(--blue)}
+#guestbook .guestbook-heading h1,
+#guestbook .guestbook-card-head h2,
+#guestbook .guestbook-form-card label,
+#guestbook .guestbook-symbol,
+#guestbook .guestbook-empty p,
+#guestbook .guestbook-comment b{color:var(--text)}
+#guestbook .guestbook-intro,
+#guestbook .guestbook-card-head p,
+#guestbook .guestbook-feedback,
+#guestbook .guestbook-footnote,
+#guestbook .guestbook-empty,
+#guestbook .guestbook-empty small,
+#guestbook .guestbook-comment p{color:var(--muted)}
+#guestbook #guestName,
+#guestbook #guestMessage{
+ color:var(--text);
+ caret-color:var(--blue);
+}
+#guestbook #guestName::placeholder,
+#guestbook #guestMessage::placeholder{color:var(--muted);opacity:.88}
+body.dark #guestbook #guestName,
+body.dark #guestbook #guestMessage{color:var(--text);color-scheme:dark}
+body:not(.dark) #guestbook #guestName,
+body:not(.dark) #guestbook #guestMessage{color:var(--text);color-scheme:light}
+
+/* Animasi halaman komentar memakai kurva liquidIn yang sama dengan halaman lain. */
+#guestbook.enter .guestbook-heading,
+#guestbook.enter .guestbook-kicker,
+#guestbook.enter .guestbook-heading h1,
+#guestbook.enter .guestbook-intro,
+#guestbook.enter .guestbook-card,
+#guestbook.enter .guestbook-card-head,
+#guestbook.enter .guestbook-form-card label,
+#guestbook.enter .guestbook-form-card input,
+#guestbook.enter .guestbook-form-card textarea,
+#guestbook.enter .guestbook-submit,
+#guestbook.enter .guestbook-feedback,
+#guestbook.enter .guestbook-list-card .guestbook-comments,
+#guestbook.enter .guestbook-footnote{
+ animation:liquidIn 1.05s cubic-bezier(.22,1,.36,1) backwards;
+ animation-delay:calc(.28s + var(--k,0)*70ms);
+ transform-origin:50% 100%;
+}
