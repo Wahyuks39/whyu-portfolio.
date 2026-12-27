@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js','is-loading')</script>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 
 </head>
 <body>
@@ -168,6 +168,35 @@
 </div>
 </div>
 </section>
+<section id="guestbook" class="view guestbook-view" aria-label="Komentar Pengunjung">
+ <div class="guestbook-wrap">
+  <div class="guestbook-heading">
+   <span class="guestbook-kicker">ruang kecil untuk berbagi cerita</span>
+   <h1 class="split">komentar pengunjung</h1>
+   <p class="guestbook-intro">tinggalkan pesan kecil di sini. komentarmu akan langsung muncul di bawah.</p>
+  </div>
+  <div class="guestbook-grid">
+   <article class="guestbook-card guestbook-form-card">
+    <div class="guestbook-card-head"><span class="guestbook-symbol" aria-hidden="true">✎</span><div><h2>tulis komentar</h2><p>tidak perlu login</p></div></div>
+    <form id="guestbookForm">
+     <label for="guestName">nama panggilan</label>
+     <input id="guestName" name="name" maxlength="32" placeholder="nama kamu" autocomplete="nickname" required>
+     <label for="guestMessage">pesan kamu</label>
+     <textarea id="guestMessage" name="message" maxlength="500" rows="4" placeholder="tulis sesuatu yang baik..." required></textarea>
+     <button class="btn guestbook-submit" type="submit">kirim komentar <span aria-hidden="true">↗</span></button>
+     <p class="guestbook-feedback" id="guestbookFeedback" role="status" aria-live="polite"></p>
+    </form>
+   </article>
+   <article class="guestbook-card guestbook-list-card">
+    <div class="guestbook-card-head"><span class="guestbook-symbol" aria-hidden="true">♡</span><div><h2>pesan pengunjung</h2><p>komentar terbaru ada di paling atas</p></div></div>
+    <div id="approvedComments" class="guestbook-comments">
+     <div class="guestbook-empty"><span aria-hidden="true">☁</span><p>belum ada komentar yang ditampilkan.</p><small>jadi yang pertama, yuk!</small></div>
+    </div>
+   </article>
+  </div>
+  <p class="guestbook-footnote">tulis yang baik-baik ya, dan jangan bagikan data pribadi.</p>
+ </div>
+</section>
 </main>
 <footer>made with ♡ by wahyu<br>makasih udah mampir ke corner kecilku ☁️</footer>
 
@@ -211,35 +240,6 @@
   <figure class="lb-fig"><div class="lb-media" id="lbMedia"></div><figcaption><span id="lbCap"></span><small id="lbCount"></small></figcaption></figure>
   <button class="icon lb-nav" id="lbNext" aria-label="foto berikutnya">›</button>
 </div>
-<section id="guestbook" class="view guestbook-view" aria-label="Komentar Pengunjung">
- <div class="guestbook-wrap">
-  <div class="guestbook-heading">
-   <span class="guestbook-kicker">ruang kecil untuk berbagi cerita</span>
-   <h1 class="split">komentar pengunjung</h1>
-   <p class="guestbook-intro">tinggalkan pesan kecil di sini. komentar akan diperiksa terlebih dahulu sebelum ditampilkan.</p>
-  </div>
-  <div class="guestbook-grid">
-   <article class="guestbook-card guestbook-form-card">
-    <div class="guestbook-card-head"><span class="guestbook-symbol" aria-hidden="true">✎</span><div><h2>tulis komentar</h2><p>tidak perlu login</p></div></div>
-    <form id="guestbookForm">
-     <label for="guestName">nama panggilan</label>
-     <input id="guestName" name="name" maxlength="32" placeholder="nama kamu" autocomplete="nickname" required>
-     <label for="guestMessage">pesan kamu</label>
-     <textarea id="guestMessage" name="message" maxlength="500" rows="4" placeholder="tulis sesuatu yang baik..." required></textarea>
-     <button class="btn guestbook-submit" type="submit">kirim komentar <span aria-hidden="true">↗</span></button>
-     <p class="guestbook-feedback" id="guestbookFeedback" role="status" aria-live="polite">fitur komentar akan aktif setelah database dipasang.</p>
-    </form>
-   </article>
-   <article class="guestbook-card guestbook-list-card">
-    <div class="guestbook-card-head"><span class="guestbook-symbol" aria-hidden="true">♡</span><div><h2>pesan pengunjung</h2><p>komentar yang sudah disetujui</p></div></div>
-    <div id="approvedComments" class="guestbook-comments">
-     <div class="guestbook-empty"><span aria-hidden="true">☁</span><p>belum ada komentar yang ditampilkan.</p><small>jadi yang pertama setelah fitur ini aktif!</small></div>
-    </div>
-   </article>
-  </div>
-  <p class="guestbook-footnote">setiap pesan akan melalui persetujuan pemilik website sebelum terlihat oleh pengunjung lain.</p>
- </div>
-</section>
 <div class="curtain" id="curtain" aria-hidden="true">
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
 <defs>
@@ -262,6 +262,7 @@
 <script src="js/game-corner.js"></script>
 
 <script src="js/chibi-companion.js"></script>
- <script src="js/guestbook-preview.js"></script>
+ <script src="js/guestbook-config.js?v=3"></script>
+ <script src="js/guestbook.js?v=3"></script>
 </body>
 </html>
