@@ -1016,3 +1016,17 @@ body:not(.dark) #guestbook #guestMessage{color:var(--text);color-scheme:light}
 #guestbook .guestbook-comment time{font-size:10px;color:var(--muted)}
 #guestbook .guestbook-submit:disabled{opacity:.6}
 .wrap #guestbook{padding-left:0;padding-right:0}
+
+/* ===== tampilan komentar ===== */
+#guestbook .guestbook-comments{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto}
+#guestbook .guestbook-comment{
+  flex:none;padding:13px 15px;border-radius:6px 20px 20px 20px;
+  border:1px solid var(--it-bd,rgba(160,200,240,.25));
+  background:linear-gradient(145deg,rgba(125,188,255,.20),rgba(125,188,255,.06));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)
+}
+#guestbook .guestbook-comment-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+#guestbook .guestbook-comment-head b{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;font-weight:800;color:var(--text);overflow-wrap:anywhere}
+#guestbook .guestbook-comment-head b::before{content:"✦";flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#fff;font-size:14px;background:linear-gradient(145deg,#7dbcff,#3d6f9e);box-shadow:0 0 12px rgba(125,188,255,.55)}
+#guestbook .guestbook-comment time{font-size:10.5px;color:var(--muted);padding:3px 9px;border-radius:99px;background:rgba(125,170,215,.16);white-space:nowrap}
+#guestbook .guestbook-comment p{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
