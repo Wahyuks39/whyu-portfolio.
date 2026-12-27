@@ -33,10 +33,15 @@
    <a class="sb-link" href="#socials" title="media sosial"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.5 7"/></svg><span>media sosial</span></a>
    <a class="sb-link" href="#contact" title="kontak"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 8.2 8 5.8 8-5.8"/></svg><span>kontak</span></a>
   </div>
+   <a class="sb-link" href="#guestbook" title="komentar pengunjung"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 9h8M8 12.5h5"/></svg><span>komentar pengunjung</span></a>
   <div class="sb-cta">
    <span class="sb-ring" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3"/><circle cx="22" cy="22" r="19" fill="none" stroke="#f6c453" stroke-width="3" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="33" transform="rotate(-90 22 22)"/></svg><em>💬</em></span>
    <span class="sb-cta-txt"><b>ngobrol yuk</b><small>mampir ke kontak</small></span>
    <a class="sb-cta-btn" href="#contact">Chat</a>
+  </div>
+  <div class="sb-visitor" aria-label="Jumlah pengunjung web">
+   <span class="sb-visitor-icon" aria-hidden="true">◉</span>
+   <span class="sb-visitor-copy"><small>jumlah pengunjung web</small><b id="visitorCount">—</b></span>
   </div>
  </div>
  <div class="sb-rail">
@@ -206,6 +211,35 @@
   <figure class="lb-fig"><div class="lb-media" id="lbMedia"></div><figcaption><span id="lbCap"></span><small id="lbCount"></small></figcaption></figure>
   <button class="icon lb-nav" id="lbNext" aria-label="foto berikutnya">›</button>
 </div>
+<section id="guestbook" class="view guestbook-view" aria-label="Komentar Pengunjung">
+ <div class="guestbook-wrap">
+  <div class="guestbook-heading">
+   <span class="guestbook-kicker">ruang kecil untuk berbagi cerita</span>
+   <h1 class="split">komentar pengunjung</h1>
+   <p class="guestbook-intro">tinggalkan pesan kecil di sini. komentar akan diperiksa terlebih dahulu sebelum ditampilkan.</p>
+  </div>
+  <div class="guestbook-grid">
+   <article class="guestbook-card guestbook-form-card">
+    <div class="guestbook-card-head"><span class="guestbook-symbol" aria-hidden="true">✎</span><div><h2>tulis komentar</h2><p>tidak perlu login</p></div></div>
+    <form id="guestbookForm">
+     <label for="guestName">nama panggilan</label>
+     <input id="guestName" name="name" maxlength="32" placeholder="nama kamu" autocomplete="nickname" required>
+     <label for="guestMessage">pesan kamu</label>
+     <textarea id="guestMessage" name="message" maxlength="500" rows="4" placeholder="tulis sesuatu yang baik..." required></textarea>
+     <button class="btn guestbook-submit" type="submit">kirim komentar <span aria-hidden="true">↗</span></button>
+     <p class="guestbook-feedback" id="guestbookFeedback" role="status" aria-live="polite">fitur komentar akan aktif setelah database dipasang.</p>
+    </form>
+   </article>
+   <article class="guestbook-card guestbook-list-card">
+    <div class="guestbook-card-head"><span class="guestbook-symbol" aria-hidden="true">♡</span><div><h2>pesan pengunjung</h2><p>komentar yang sudah disetujui</p></div></div>
+    <div id="approvedComments" class="guestbook-comments">
+     <div class="guestbook-empty"><span aria-hidden="true">☁</span><p>belum ada komentar yang ditampilkan.</p><small>jadi yang pertama setelah fitur ini aktif!</small></div>
+    </div>
+   </article>
+  </div>
+  <p class="guestbook-footnote">setiap pesan akan melalui persetujuan pemilik website sebelum terlihat oleh pengunjung lain.</p>
+ </div>
+</section>
 <div class="curtain" id="curtain" aria-hidden="true">
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
 <defs>
@@ -228,5 +262,6 @@
 <script src="js/game-corner.js"></script>
 
 <script src="js/chibi-companion.js"></script>
+ <script src="js/guestbook-preview.js"></script>
 </body>
 </html>
